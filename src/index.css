@@ -1,13 +1,120 @@
-body {
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ═══ Theme Variables ═══════════════════════════════════════════════════════ */
+:root {
+  /* ── Surfaces ── */
+  --bg:             #0d1117;
+  --surface:        #161b22;
+  --surface2:       #21262d;
+  --border:         #30363d;
+
+  /* ── Text ── */
+  --text:           #e6edf3;
+  --text-secondary: #c9d1d9;
+  --text-muted:     #8b949e;
+  --text-subtle:    #6e7681;
+
+  /* ── Code ── */
+  --code-bg:        #1c2128;
+  --code-text:      #f0883e;
+
+  /* ── Links ── */
+  --link:           #58a6ff;
+  --link-hover:     #79c0ff;
+
+  /* ── Semantic colors ── */
+  --em-color:       #a5b4fc;
+  --accent:         #f97316;
+  --accent-glow:    rgba(249, 115, 22, 0.25);
+  --green:          #10b981;
+  --purple:         #8b5cf6;
+  --cyan:           #06b6d4;
+  --red:            #f87171;
+  --yellow:         #fbbf24;
+
+  /* ── Typography ── */
+  --font-mono:      'JetBrains Mono', monospace;
+  --font-sans:      'Sora', sans-serif;
+}
+
+/* ═══ Light Theme Overrides ═════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:             #f6f8fa;
+  --surface:        #ffffff;
+  --surface2:       #eaeef2;
+  --border:         #d0d7de;
+
+  --text:           #1f2328;
+  --text-secondary: #3d444d;
+  --text-muted:     #656d76;
+  --text-subtle:    #848d97;
+
+  --code-bg:        #eef1f5;
+  --code-text:      #c25000;
+
+  --link:           #0969da;
+  --link-hover:     #0550ae;
+
+  --em-color:       #4f46e5;
+  --accent:         #e8630a;
+  --accent-glow:    rgba(232, 99, 10, 0.15);
+  --green:          #0a7c4e;
+  --purple:         #6b3fa0;
+  --cyan:           #0e788b;
+  --red:            #d7282f;
+  --yellow:         #ca8a04;
+}
+
+/* ═══ Smooth theme-switch transition ════════════════════════════════════════ */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease !important;
+}
+
+/* ═══ Base ══════════════════════════════════════════════════════════════════ */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ═══ Scrollbar ═════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--surface); }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+/* ═══ Theme Toggle Button (shared) ═════════════════════════════════════════ */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
 }
