@@ -58,6 +58,59 @@
   flex-shrink: 0;
 }
 
+/* Primary navigation (learning plan ↔ interview prep) */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.site-nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.site-nav-link:hover {
+  color: var(--text);
+  background: var(--surface2);
+  border-color: var(--text-subtle);
+}
+
+.site-nav-link.active {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: rgba(249, 115, 22, 0.06);
+  font-weight: 600;
+}
+
+.site-nav-sep {
+  color: var(--border);
+  user-select: none;
+}
+
+.interview-topic-card {
+  opacity: 1;
+}
+
+.interview-topic-index {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.68rem;
+}
+
+.interview-topic-blurb {
+  min-height: 2.6em;
+}
+
 .header-stats {
   display: flex;
   gap: 24px;
