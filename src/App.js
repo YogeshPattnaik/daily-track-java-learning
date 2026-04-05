@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { DAYS, WEEKS, getDateForDay, getTodaysDayNumber } from './data/learningPlan';
 import DayDetail from './pages/DayDetail';
+import InterviewPrep from './pages/InterviewPrep';
+import InterviewDetail from './pages/InterviewDetail';
 import ThemeToggle from './components/ThemeToggle';
+import SiteNav from './components/SiteNav';
 import './App.css';
 
 const STORAGE_KEY = 'java-learning-tracker-v1';
@@ -63,6 +66,7 @@ function Tracker() {
             </div>
           </div>
           <div className="header-right">
+            <SiteNav />
             <div className="header-stats">
               <div className="stat-item">
                 <span className="stat-num green-stat">{completedCount}</span>
@@ -176,6 +180,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Tracker />} />
       <Route path="/day/:dayNum" element={<DayDetail />} />
+      <Route path="/interview-prep" element={<InterviewPrep />} />
+      <Route path="/interview-prep/:topicId" element={<InterviewDetail />} />
     </Routes>
   );
 }

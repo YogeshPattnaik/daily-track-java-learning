@@ -1,7 +1,7 @@
 # ☕ Day 1 — Java Setup + Syntax Basics
 
 > **Week:** 1 of 4 | **Phase:** Java Core
-> **Date:** April 3, 2026
+> **Date:** April 4, 2026
 > **Estimated Time:** 5–6 hours
 
 ---
